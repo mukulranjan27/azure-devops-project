@@ -1,3 +1,4 @@
+
 trigger:
 - main
 
@@ -6,28 +7,38 @@ variables:
 
 stages:
 - stage: Build
+  displayName: Build and Push Docker Image
   jobs:
   - job: BuildPush
+    displayName: Build Docker Image
     pool:
-      name: self-hosted-linux
+      name: Default
+
     steps:
     - task: Docker@2
+      displayName: Build and Push to ACR
       inputs:
         containerRegistry: 'mukuldevopsacr'
         repository: $(imageName)
         command: buildAndPush
         Dockerfile: Dockerfile
-        tags: latest
+        tags: |
+          latest
 
 - stage: Deploy
+  displayName: Deploy to AKS
   dependsOn: Build
   jobs:
   - job: Deploy
+    displayName: Deploy Application
     pool:
-      name: self-hosted-linux
+      name: Default
+
     steps:
     - task: KubernetesManifest@1
+      displayName: Deploy to AKS
       inputs:
         action: deploy
         kubernetesServiceConnection: 'mukulaks-default'
-        manifests: k8s-deployment.yaml
+        manifests: |
+          k8s-deployment.yaml
