@@ -13,7 +13,7 @@ stages:
     steps:
     - task: Docker@2
       inputs:
-        containerRegistry: 'reyadevopsacr'
+        containerRegistry: 'mukuldevopsacr'
         repository: $(imageName)
         command: buildAndPush
         Dockerfile: Dockerfile
@@ -29,5 +29,5 @@ stages:
     - task: KubernetesManifest@1
       inputs:
         action: deploy
-        kubernetesServiceConnection: 'reyaaks-default'
+        kubernetesServiceConnection: 'mukulaks-default'
         manifests: k8s-deployment.yaml
